@@ -13,15 +13,15 @@ Please read the GMS publication for additional background, concepts and terminol
 
 ## Model
 
-TODO: Excerpt
- 
+The central metaphor for analysis products in the GMS is the Genome Model.   Each model represents one state of belief about the sequence and features of a given subject.  Multiple approaches to arrive at a conclusion for the same subject will be represented as multiple models in the system, each with a different "processing profile" to describe the methods in precise computational terms.
+
 ## Processing Profile
 
-TODO: Excerpt
+A processing profile defines the exact software versions and parameters used to process data. The same data reprocessed with the same processing profile, inputs, and model should produce identical builds (results).
  
 ## Build
 
-TODO: Excerpt
+Once a model is defined, it is built. Each attempt to build a model launches a workflow on the compute cluster, and adds a record of that build to the database for the model in question to track processing.
  
 ## Subject
 
@@ -31,7 +31,7 @@ A model must include a subject.  The subject of models are generally biological 
 
 ## Inputs 
 
-TODO: Excerpt
+A model’s inputs typically include data.  Depending on the model type, models can require reference sequences, sequence data, genotypes, variants, annotation, or regions of interest.  The subject of a model may limit what inputs can be assigned, ensuring that data match the subject and annotation matches the reference sequence for example.
 
 ## Cohorts
 
@@ -53,4 +53,8 @@ Detailed analysis results are represented in files as defined by the bioinformat
 
 # Tutorials
 
+[[Build|Build]]
+[[Inputs]]
 [[Instrument Data|Instrument Data]]
+[[Model Group|Model Group]]
+[[Processing Profile| Processing Profile]]
