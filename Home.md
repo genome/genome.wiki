@@ -19,7 +19,7 @@ The central metaphor for analysis products in the GMS is the Genome Model.   Eac
 
 A processing profile defines the exact software versions and parameters used to process data. The same data reprocessed with the same processing profile, inputs, and model should produce identical builds (results).
  
-## Build
+## [[Build|Build]]
 
 Once a model is defined, it is built. Each attempt to build a model launches a workflow on the compute cluster, and adds a record of that build to the database for the model in question to track processing.
  
