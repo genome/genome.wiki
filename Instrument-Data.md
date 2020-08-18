@@ -1,3 +1,55 @@
+# Instrument Data
+
+Sequence instrument data represents raw DNA or RNA sequence from a particular sample.
+
+## Automation
+
+[TODO: ENTER DOCS ON BQM, CQID and other internal automation performed at MGI]
+
+## Commands
+
+### Assign
+
+Instrument Data is typically assigned to a [[Model|Model]] using one of the `genome model instrument-data assign` sub-commands.
+
+```
+genome model instrument-data assign --help
+```
+
+
+#### Analysis Project 
+
+For assigning all compatible data from a single analysis-project. This will be what the cron uses going forward to assign data for automated processing.
+
+```
+genome model instrument-data assign analysis-project --help
+```
+
+#### Expression
+
+For assigning specific instrument data by ID or with a "boolean expression" (like library.name="example").
+
+```
+genome model instrument-data assign expression --help
+```
+
+#### Compatible
+
+For trying to automatically determine what instrument data to assign to the model. This will generally match the model's subject and the sample's extraction type, among other criteria.
+
+```
+genome model instrument-data assign all-compatible --help
+```
+
+#### Flow Cell
+
+For assigning all data for a single flowcell.
+
+```
+genome model instrument-data assign flowcell --help
+```
+
+
 # Imported Instrument Data
 
 ## Introduction
