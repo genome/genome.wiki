@@ -15,7 +15,7 @@ Please read the GMS publication for additional background, concepts and terminol
 
 The central metaphor for analysis products in the GMS is the Genome Model.   Each model represents one state of belief about the sequence and features of a given subject.  Multiple approaches to arrive at a conclusion for the same subject will be represented as multiple models in the system, each with a different "processing profile" to describe the methods in precise computational terms.
 
-## Processing Profile
+## [[Processing Profile|Processing Profile]]
 
 A processing profile defines the exact software versions and parameters used to process data. The same data reprocessed with the same processing profile, inputs, and model should produce identical builds (results).
  
