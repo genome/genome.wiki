@@ -54,7 +54,11 @@ Detailed analysis results are represented in files as defined by the bioinformat
 # Tutorials
 
 [[Build|Build]]
+
 [[Inputs]]
+
 [[Instrument Data|Instrument Data]]
+
 [[Model Group|Model Group]]
+
 [[Processing Profile| Processing Profile]]
