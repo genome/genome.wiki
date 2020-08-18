@@ -51,9 +51,11 @@ The model/build metaphor extends throughout the system, such that the human refe
 
 Detailed analysis results are represented in files as defined by the bioinformatics community and are stored in a fashion that is built to scale with computational tools.  For example Illumina DNA sequence reads are stored in BAM format, as are alignments.  Variant detection results are stored in VCF files with block-gzip compression to allow querying without full decompression via tabix. The GMS includes a Disk Allocation System that stores data about each slice of disk used in the RDBMS, along with information about the owner of the data.  The latter is typically a given build, or a "software result" that can be shared by builds (Box 1).  Processes that require disk request an appropriate amount beforehand, and then re-size their allocation after processing completes to handle differences between expected and actual disk usage.  The disk allocation system allows administrators to re-locate data as required without interrupting processing.
 
-# Tutorials
+# Guides
 
 [[Build|Build]]
+
+[[Docker|Docker]]
 
 [[Inputs]]
 
