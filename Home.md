@@ -55,9 +55,7 @@ Detailed analysis results are represented in files as defined by the bioinformat
 
 [[Build|Build]]
 
-[[Docker|Docker]]
-
-[[Inputs]]
+[[Docker]]
 
 [[Instrument Data|Instrument Data]]
 
