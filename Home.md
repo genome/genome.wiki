@@ -62,3 +62,5 @@ Detailed analysis results are represented in files as defined by the bioinformat
 [[Model Group|Model Group]]
 
 [[Processing Profile| Processing Profile]]
+
+[[WUSM compute1 | WUSM compute1]]
