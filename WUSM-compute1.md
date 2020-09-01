@@ -1,0 +1,162 @@
+# Prerequisites
+
+All of this assumes you already have access to compute1 and some space in storage1 from RIS.  If that's not true, start with the RIS [User Manual](https://confluence.ris.wustl.edu/display/RSUM/User+Manual) for getting set up with compute and storage access before using this guide.
+
+## Running Commands (Listers, etc.)
+
+For work in compute1, use the [[GMS - Docker Image - gsub | Docker]].  If the goal is to run listers and other database introspection commands, this is all you need!
+
+## Generating new Data Products
+
+You'll need to have the appropriate disk group(s) and volume(s) added to the database in order to use storage1 and scratch1 space for GMS use.  Typically this will include at least one proper storage space and one scratch volume using the corresponding space in scratch1.  (The rest of this section assumes setting up a new empty GMS disk space, but migrating an existing volume from storage0 might satisfy the storage prerequisites.)
+
+### Preparing a Storage1 Space
+
+The GMS will need a directory within your storage1 space in which to write results.  Commonly this is named gmsroot, but any valid directory name is acceptable.  It is recommended that this be a "project" directory with permission granted to the mgi-svc-bga-run user via the RIS-managed ACLs.  This will let the BGA team see the GMS-generated directory for help with debugging and also allow for automated processing in the future.  (Alternatively that user could be granted access to the entire storage1 volume or, if automated building or debugging help is not desired, this grant of permissions could be skipped altogether.)
+
+### Creating GMS Disk Groups
+
+There is no command-line interface to do this.  It is recommended to ask for assistance in setting up the disk groups (via Slack or a BGAS JIRA issue).  The Perl code to generate a disk group looks something like:
+
+```
+Genome::Disk::Group->create(
+  name         => 'example_gms', #a unique name for this group
+  subdirectory => 'gmsroot',     #the directory chosen above for where the GMS should write results
+  setgid       => 0,             #always 0--this value is obsolete in storage1
+  unix_uid     => 0,             #always 0--this value is obsolete in storage1
+  unix_gid     => 9999999,       #a value for this can be found by running `getent group storage-example` where "storage-example" is the storage group for the space
+  permissions  => 770,           #always 770--this value is obsolete in storage1
+);
+```
+It is recommended to use the name example_gms to correspond to /storage1/fs1/example so long as this doesn't conflict with any existing storage0 disk groups.  Additionally there should be a second group, example_scratch, that will point the corresponding /scratch1/fs1/example space.  (The scratch space is strongly recommended to avoid dealing with the cache layer while builds are running.)
+
+### Creating GMS Disk Volumes
+
+Once disk groups exist in the GMS database similarly volumes must be created.  As before it is recommended to ask for assistance in setting up the disk volumes.  The Perl code to generate a disk volume looks something like:
+
+```
+Genome::Disk::Volume->create(
+  mount_path    => '/storage1/fs1/example/Active', #this should point to the path where the subdirectory named in the disk group is located
+  total_kb      => 1,                              #this should come from the total size of the storage1 space provisioned by RIS (in binary kilobytes, so multiply using 1024s when converting)
+  hostname      => 'storage1.ris.wustl.edu',       #always "storage1.ris.wustl.edu" for storage1 allocations
+  phsyical_path => '/storage1/fs1/example/Active', #this should point to the "top level" of the allocation where the quota is set.  This is what needs to be mounted in the LSF_DOCKER_VOLUMES.
+  disk_status   => 'active',                       #always "active" so long as this disk currently exists
+  can_allocate  => 1,                              #set to "1" if the GMS can use this volume for new data
+);
+```
+
+It is possible to have multiple disk volumes within a group.  If they will share a storage allocation, note that the mount paths must be unique for each volume.  This will most likely involve an additional level of directories.
+
+### Adding the Volume to the Group
+
+One last snippet of Perl brings the two together:
+
+```
+Genome::Disk::Assignment->create(
+  volume_id => $disk_volume->id, #the ID of the newly created volume, from above
+  group_id  => $disk_group->id,  #the ID of the newly created group, from above
+);
+```
+
+# Setting up the Analysis Project
+
+For now, continue to use compute0 to set up the analysis project.
+
+## Creating the Project
+
+The prod-builder user does not exist in compute1, so all projects should use --environment ad-hoc.  Otherwise this should be unchanged from normal practice for an [[Analysis Project (AnP)| Analysis Project]].
+
+## Adding Configuration
+
+Configuration files must be added from compute0 for now.  The core GMS disk in storage1 is locked down, so there won't be permissions to store the files directly.  Additionally during the transition period we must perform regular synchronization between the two clusters, so it's better if only one of them changes!  Otherwise model configuration files can be created and added as normal.
+
+### Example Environment Configuration
+
+There are some additional environment fields necessary on compute1.  A configuration might look something like:
+
+```
+disk_group_models: "example_gms"
+disk_group_alignments: "example_gms"
+lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-3)"
+cwl_runner: cromwell
+cromwell_server: "hsqldb:tmp"
+workflow_builder_backend: simple
+disk_group_scratch: example_scratch
+lsf_user_group: compute-example
+```
+
+The notable new entries are the disk_group_scratch and lsf_user_group.  The user group must be set to a compute group to which the person running builds belongs.  (This is equivalent to the -G option in LSF.)  For the latest docker image to use, see [[GMS - Docker Image - gsub | Docker]].
+
+Additionally you likely want to set a job group, which works similarly to compute0.  The GMS will put jobs into subgroups (as in compute0). If this is in your config:
+
+```
+lsf_job_group: /example/gms
+```
+
+Then these job groups will be used (where $USER is whoever launched the build):
+- /example/gms/$USER/process - for the cromwell process
+- /example/gms/$USER/workers - for workflow steps to execute
+
+
+To avoid deadlocks, be careful when setting job group limits, so that it isn't possible for the "process" group to occupy all of the slots.
+
+### Experimental Call Caching Support
+
+Newer versions of Cromwell have better call caching mechanisms.  There is a special configuration setup you can try to take advantage of this.
+
+```
+lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-4)"
+cromwell_call_caching: 1
+cromwell_server: "hsqldb:tmp"
+```
+
+This uses a different version of the compute image that has a newer Cromwell installed.  This version is only suitable when used in combination with these other settings.  Whatever you do, don't try to use it with the "production" MySQL settings (which are not disclosed on this page and are currently held by prod-builder).
+
+When using this configuration you will need the code in [https://github.com/genome/genome/pull/1978](https://github.com/genome/genome/pull/1978) for the call caching to be used.  This is not currently merged to master, so the specific PR will need to be checked out.
+
+# Instrument Data Processing and Model Creation
+
+## Migrating the Instrument Data
+
+The GMS LIMS Synchronization would normally try to pull LIMS data into the project disk.  This process will currently fail for AnPs configured to use storage1 allocations, preventing the automated processing from occurring.  Once an allocation exists for each instrument data, the below CQID process will commence. (N.B. It won't be possible to operate on instrument data in both compute0 and compute1 simultaneously--each instrument data must have one allocation.)  There are a few possible strategies for getting instrument data to compute1.
+
+### From an Existing storage0 Project Disk
+
+If the data was already imported into the GMS, then the allocation needs to be transferred to a storage1 location before its use.  For the actual transfer, see: [Copying Data Between Compute Clusters](https://confluence.ris.wustl.edu/display/RSUM/Copying+Data+Between+Compute+Clusters).  Once that is completed, the disk allocation and (if applicable) bam_path property will need to be updated.  For the disk allocation, the mount_path, disk_group_name, and group_subdirectory are the most likely values to change.  (The subdirectory should match the value in the disk group and the mount path should match the value in the disk volume.  Check the resulting absolute_path to make sure it matches where the data now resides.)
+
+There is a command in development to make this process easier.  It still requires setting up a compute1 endpoint as in the above linked RIS documentation, but it handles the rsync and database updates.  This command is currently available here: [https://github.com/genome/genome/pull/1981](https://github.com/genome/genome/pull/1981).
+
+### Directly from LIMS
+
+If you have permissions to see the files in the original LIMS locations, it's possible to use the above-noted RIS instructions to transfer the data directly to storage1.  Use a directory named instrument_data/$ID within the designated GMS space you previously created where $ID is the ID of the instrument data entity.  Then run a command like this one:
+
+```
+genome disk allocation import \
+  --owner-class-name Genome::InstrumentData::Solexa \               #can check for the correct value with `genome instrument-data list --filter id=$ID --show id,class`
+  --owner-id 0 \                                                    #the ID of the particular instrument data
+  --path /storage1/fs1/example/Active/gmsroot/instrument_data/0 \   #path to the directory on storage1
+  --volume-prefix /storage1/fs1/example                             #this should be the path up to (but not including) the last directory above the subdirectory for the disk group
+```
+
+## Automated Processing (CQID)
+
+Until there is a way to run Jenkins or cron tasks in compute1, this continues to happen in compute0 via genome-ci.gsc.wustl.edu.  If menu items were used, they will be "concretized" here on the storage0 side and a future synchronization will bring them to storage1.
+## Doomed Builds (BQM)
+
+After CQID runs, it will automatically queue builds for any models it interacted with.  The launcher for queued models also currently runs on genome-ci, so these builds cannot succeed when a compute1 configuration is used.  They will need to be manually abandoned.
+
+# Running Builds
+
+Before starting builds, ensure that the AnP configuration has been synchronized to storage1--especially the environment file.
+
+## Setting up your Environment
+
+Since compute1 does not mount any volumes by default, you will need to ensure you specify to mount your home directory as well as any compute1 allocations specified in the project configuration.  (The gsub command will handle mounting the core GMS data (such as reference sequences) for you.)  These mounts should match the physical path in the GMS disk volumes.  Mounts can be specified either via LSF_DOCKER_VOLUMES or the -v option to gsub.  (See [Docker Wrapper Environment Variables](https://confluence.ris.wustl.edu/display/RSUM/Docker+Wrapper+Environment+Variables) in the RIS User Manual for more on how to specify mounts.)
+
+## Dealing with Known Issues
+
+For now, builds must be run using LSF's "docker0" wrapper instead of the newer default "docker1".  (You may have noticed the use of "docker0" in the AnP configuration above.)  To make this change in the Cromwell configuration requires a tweak to the GMS code.  (Specifically, [this line of Run.pm](https://github.com/genome/genome/blob/f6262bd94b2dad39d2580b39b94a8283ac744387/lib/perl/Genome/Model/CwlPipeline/Command/Run.pm#L294) must be updated to say docker0 instead of docker.)  This tweak is in the current snapshot on compute1, but be sure to include it in your configuration!
+
+## Starting a Build
+
+First, launch a gsub image with the relevant mounts as mentioned above.  From within the gsub image, first `cd` into the lib/perl directory of the GMS snapshot you wish to use.  For the current production snapshot, use `/gsc/scripts/opt/genome/current/pipeline/lib/perl`.  Then `genome model build start` should be all you need.  The command will accept a build ID, model, or even an analysis project to start a build for everything at once.
