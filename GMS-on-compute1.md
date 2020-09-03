@@ -105,7 +105,7 @@ To avoid deadlocks, be careful when setting job group limits, so that it isn't p
 Newer versions of Cromwell have better call caching mechanisms.  There is a special configuration setup you can try to take advantage of this.
 
 ```
-lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-4)"
+lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-7)"
 cromwell_call_caching: 1
 cromwell_server: "hsqldb:tmp"
 ```
