@@ -39,7 +39,7 @@ Genome::Disk::Volume->create(
   mount_path    => '/storage1/fs1/example/Active', #this should point to the path where the subdirectory named in the disk group is located
   total_kb      => 1,                              #this should come from the total size of the storage1 space provisioned by RIS (in binary kilobytes, so multiply using 1024s when converting)
   hostname      => 'storage1.ris.wustl.edu',       #always "storage1.ris.wustl.edu" for storage1 allocations
-  phsyical_path => '/storage1/fs1/example/Active', #this should point to the "top level" of the allocation where the quota is set.  This is what needs to be mounted in the LSF_DOCKER_VOLUMES.
+  physical_path => '/storage1/fs1/example/Active', #this should point to the "top level" of the allocation where the quota is set.  This is what needs to be mounted in the LSF_DOCKER_VOLUMES.
   disk_status   => 'active',                       #always "active" so long as this disk currently exists
   can_allocate  => 1,                              #set to "1" if the GMS can use this volume for new data
 );
