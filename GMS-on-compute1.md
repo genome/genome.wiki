@@ -77,7 +77,7 @@ There are some additional environment fields necessary on compute1.  A configura
 ```
 disk_group_models: "example_gms"
 disk_group_alignments: "example_gms"
-lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-3)"
+lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-8)"
 cwl_runner: cromwell
 cromwell_server: "hsqldb:tmp"
 workflow_builder_backend: simple
@@ -100,7 +100,7 @@ Then these job groups will be used (where $USER is whoever launched the build):
 
 To avoid deadlocks, be careful when setting job group limits, so that it isn't possible for the "process" group to occupy all of the slots.
 
-### Experimental Call Caching Support
+### Call Caching Support
 
 Newer versions of Cromwell have better call caching mechanisms.  There is a special configuration setup you can try to take advantage of this.
 
@@ -110,9 +110,9 @@ cromwell_call_caching: 1
 cromwell_server: "hsqldb:tmp"
 ```
 
-This uses a different version of the compute image that has a newer Cromwell installed.  This version is only suitable when used in combination with these other settings.  Whatever you do, don't try to use it with the "production" MySQL settings (which are not disclosed on this page and are currently held by prod-builder).
+The key addition is the new `cromwell_call_caching: 1` in the configuration.  Be sure you're using a `hsqldb` setting fro `cromwell_server` in order for this to work.
 
-When using this configuration you will need the code in [https://github.com/genome/genome/pull/1978](https://github.com/genome/genome/pull/1978) for the call caching to be used.  This is not currently merged to master, so the specific PR will need to be checked out.
+This call caching will be on a per-build basis. If a build fails, you can try to pick up from where it left off by using `genome model cwl-pipeline restart`.  However results will not be used in any other builds.
 
 # Instrument Data Processing and Model Creation
 
