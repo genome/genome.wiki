@@ -18,7 +18,7 @@ The GMS will need a directory within your storage1 space in which to write resul
 
 There is no command-line interface to do this.  It is recommended to ask for assistance in setting up the disk groups (via Slack or a BGAS JIRA issue).  The Perl code to generate a disk group looks something like:
 
-```
+```perl
 Genome::Disk::Group->create(
   name         => 'example_gms', #a unique name for this group
   subdirectory => 'gmsroot',     #the directory chosen above for where the GMS should write results
@@ -34,7 +34,7 @@ It is recommended to use the name example_gms to correspond to /storage1/fs1/exa
 
 Once disk groups exist in the GMS database similarly volumes must be created.  As before it is recommended to ask for assistance in setting up the disk volumes.  The Perl code to generate a disk volume looks something like:
 
-```
+```perl
 Genome::Disk::Volume->create(
   mount_path    => '/storage1/fs1/example/Active', #this should point to the path where the subdirectory named in the disk group is located
   total_kb      => 1,                              #this should come from the total size of the storage1 space provisioned by RIS (in binary kilobytes, so multiply using 1024s when converting)
@@ -51,7 +51,7 @@ It is possible to have multiple disk volumes within a group.  If they will share
 
 One last snippet of Perl brings the two together:
 
-```
+```perl
 Genome::Disk::Assignment->create(
   volume_id => $disk_volume->id, #the ID of the newly created volume, from above
   group_id  => $disk_group->id,  #the ID of the newly created group, from above
@@ -74,7 +74,7 @@ Configuration files must be added from compute0 for now.  The core GMS disk in s
 
 There are some additional environment fields necessary on compute1.  A configuration might look something like:
 
-```
+```yaml
 disk_group_models: "example_gms"
 disk_group_alignments: "example_gms"
 lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-8)"
@@ -89,7 +89,7 @@ The notable new entries are the disk_group_scratch and lsf_user_group.  The user
 
 Additionally you likely want to set a job group, which works similarly to compute0.  The GMS will put jobs into subgroups (as in compute0). If this is in your config:
 
-```
+```yaml
 lsf_job_group: /example/gms
 ```
 
@@ -104,7 +104,7 @@ To avoid deadlocks, be careful when setting job group limits, so that it isn't p
 
 Newer versions of Cromwell have better call caching mechanisms.  There is a special configuration setup you can try to take advantage of this.
 
-```
+```yaml
 lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-8)"
 cromwell_call_caching: 1
 cromwell_server: "hsqldb:tmp"
@@ -130,7 +130,7 @@ There is a command in development to make this process easier.  It still require
 
 If you have permissions to see the files in the original LIMS locations, it's possible to use the above-noted RIS instructions to transfer the data directly to storage1.  Use a directory named instrument_data/$ID within the designated GMS space you previously created where $ID is the ID of the instrument data entity.  Then run a command like this one:
 
-```
+```bash
 genome disk allocation import \
   --owner-class-name Genome::InstrumentData::Solexa \               #can check for the correct value with `genome instrument-data list --filter id=$ID --show id,class`
   --owner-id 0 \                                                    #the ID of the particular instrument data
