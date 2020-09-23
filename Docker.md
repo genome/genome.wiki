@@ -17,3 +17,26 @@ There are currently two environments to choose from:
 | Modern | compute1 | September 23rd, 2020 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-8` (hsqldb only--stick to version `compute1-3` for mysql) |
 
 # gsub
+
+The GMS requires certain env variables to be set for the respective docker image used.  The gsub wrapper command is designed to handle the details of loading an appropriate environment
+
+`gsub -h` ("help" option will present various parameters)
+
+## compute1 setup
+
+Add this to your `.bashrc`:
+
+```bash
+PATH=$PATH:/storage1/fs1/bga/Active/gmsroot/gc2560/core/env/v2/bin
+if [[ -f /gscmnt/gc2560/core/env/v2/bashrc ]]; then
+  source /gscmnt/gc2560/core/env/v2/bashrc
+fi
+```
+
+Notice that the source uses an old-style `/gscmnt` path--this is how the volume is mounted inside the GMS image when run with `gsub`.  It won't be visible at the `/storage1` path (which also helps prevent running nested `gsub`s).
+
+**Note**: compute1 does not automatically mount your home directory, so this edit won't be seen inside the container unless you take steps to ensure it is available inside the image.  One approach is to add an additional line to your .bashrc:
+
+```bash
+export LSF_DOCKER_VOLUMES="$HOME:$HOME $LSF_DOCKER_VOLUMES"
+```
