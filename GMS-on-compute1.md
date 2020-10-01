@@ -128,7 +128,7 @@ If data is manually moved to storage1, the disk allocation and (if applicable) b
 
 ### Directly from LIMS
 
-If you have permissions to see the files in the original LIMS locations, it's possible to use the above-noted RIS instructions to transfer the data directly to storage1.  Use a directory named instrument_data/$ID within the designated GMS space you previously created where $ID is the ID of the instrument data entity.  Then run a command like this one:
+If you have permissions to see the files in the original LIMS locations, it's possible to use the `import-data-from-lims` command to pull the data directly to storage1 via this new features added in https://github.com/genome/genome/pull/1984. (The above-noted RIS instructions should be used to set up the SSH server.)  Use a directory named instrument_data/$ID within the designated GMS space you previously created where $ID is the ID of the instrument data entity.  Then run a command like this one:
 
 ```bash
 genome disk allocation import \
