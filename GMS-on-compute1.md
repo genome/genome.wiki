@@ -128,7 +128,9 @@ If data is manually moved to storage1, the disk allocation and (if applicable) b
 
 ### Directly from LIMS
 
-If you have permissions to see the files in the original LIMS locations, it's possible to use the `import-data-from-lims` command to pull the data directly to storage1 via this new features added in https://github.com/genome/genome/pull/1984. (The above-noted RIS instructions should be used to set up the SSH server.)  Use a directory named instrument_data/$ID within the designated GMS space you previously created where $ID is the ID of the instrument data entity.  Then run a command like this one:
+If you have permissions to see the files in the original LIMS locations, it's possible to use the `import-data-from-lims` command to pull the data directly to storage1 via this new features added in https://github.com/genome/genome/pull/1984. (The above-noted RIS instructions should be used to set up the SSH server.)
+
+If instead the data are manually copied to a storage1 location, the GMS will need to be informed about the location. Use a directory named instrument_data/$ID within the designated GMS space you previously created where $ID is the ID of the instrument data entity.  Then run a command like this one:
 
 ```bash
 genome disk allocation import \
@@ -137,6 +139,7 @@ genome disk allocation import \
   --path /storage1/fs1/example/Active/gmsroot/instrument_data/0 \   #path to the directory on storage1
   --volume-prefix /storage1/fs1/example                             #this should be the path up to (but not including) the last directory above the subdirectory for the disk group
 ```
+If the instrument data includes a BAM file, additionally run `genome instrument-data solexa update bam-path`.
 
 ## Automated Processing (CQID)
 
