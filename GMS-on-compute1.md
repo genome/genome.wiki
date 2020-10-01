@@ -122,14 +122,18 @@ The GMS LIMS Synchronization would normally try to pull LIMS data into the proje
 
 ### From an Existing storage0 Project Disk
 
+#### Using the GMS to move the data
 If the data was already imported into the GMS, then the allocation needs to be transferred to a storage1 location before its use.  The `genome disk allocation transfer` command can be used for this purpose.  It relies on setting up an SSH server following these RIS directions: [Copying Data Between Compute Clusters](https://confluence.ris.wustl.edu/display/RSUM/Copying+Data+Between+Compute+Clusters).  The command will take care of performing the move to the other cluster and updating the necessary database records in the GMS.
 
+#### Manually moving the data
 If data is manually moved to storage1, the disk allocation and (if applicable) bam_path property will need to be updated.  For the disk allocation, the mount_path, disk_group_name, and group_subdirectory are the most likely values to change.  (The subdirectory should match the value in the disk group and the mount path should match the value in the disk volume.  Check the resulting absolute_path to make sure it matches where the data now resides.)
 
 ### Directly from LIMS
 
+#### Using the GMS to move the data
 If you have permissions to see the files in the original LIMS locations, it's possible to use the `import-data-from-lims` command to pull the data directly to storage1 via this new features added in https://github.com/genome/genome/pull/1984. (The above-noted RIS instructions should be used to set up the SSH server.)
 
+#### Manually moving the data
 If instead the data are manually copied to a storage1 location, the GMS will need to be informed about the location. Use a directory named instrument_data/$ID within the designated GMS space you previously created where $ID is the ID of the instrument data entity.  Then run a command like this one:
 
 ```bash
