@@ -122,9 +122,9 @@ The GMS LIMS Synchronization would normally try to pull LIMS data into the proje
 
 ### From an Existing storage0 Project Disk
 
-If the data was already imported into the GMS, then the allocation needs to be transferred to a storage1 location before its use.  For the actual transfer, see: [Copying Data Between Compute Clusters](https://confluence.ris.wustl.edu/display/RSUM/Copying+Data+Between+Compute+Clusters).  Once that is completed, the disk allocation and (if applicable) bam_path property will need to be updated.  For the disk allocation, the mount_path, disk_group_name, and group_subdirectory are the most likely values to change.  (The subdirectory should match the value in the disk group and the mount path should match the value in the disk volume.  Check the resulting absolute_path to make sure it matches where the data now resides.)
+If the data was already imported into the GMS, then the allocation needs to be transferred to a storage1 location before its use.  The `genome disk allocation transfer` command can be used for this purpose.  It relies on setting up an SSH server following these RIS directions: [Copying Data Between Compute Clusters](https://confluence.ris.wustl.edu/display/RSUM/Copying+Data+Between+Compute+Clusters).  The command will take care of performing the move to the other cluster and updating the necessary database records in the GMS.
 
-There is a command in development to make this process easier.  It still requires setting up a compute1 endpoint as in the above linked RIS documentation, but it handles the rsync and database updates.  This command is currently available here: [https://github.com/genome/genome/pull/1981](https://github.com/genome/genome/pull/1981).
+If data is manually moved to storage1, the disk allocation and (if applicable) bam_path property will need to be updated.  For the disk allocation, the mount_path, disk_group_name, and group_subdirectory are the most likely values to change.  (The subdirectory should match the value in the disk group and the mount path should match the value in the disk volume.  Check the resulting absolute_path to make sure it matches where the data now resides.)
 
 ### Directly from LIMS
 
