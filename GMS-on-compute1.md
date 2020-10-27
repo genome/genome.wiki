@@ -118,7 +118,7 @@ This call caching will be on a per-build basis. If a build fails, you can try to
 
 ## Migrating the Instrument Data
 
-The GMS LIMS Synchronization would normally try to pull LIMS data into the project disk.  This process will currently fail for AnPs configured to use storage1 allocations, preventing the automated processing from occurring.  Once an allocation exists for each instrument data, the below CQID process will commence. (N.B. It won't be possible to operate on instrument data in both compute0 and compute1 simultaneously--each instrument data must have one allocation.)  There are a few possible strategies for getting instrument data to compute1.
+The GMS LIMS Synchronization attempts to pull instrument data files from LIMS into the project disk.  This process has been updated to support compute1 for new instrument data so long as the `mgi-svc-bga-run` user has been granted access to the project disk.  Once an allocation exists for each instrument data, the CQID process (described in the next section) will commence. If appropriate access has not been granted, or instrument data already on compute0 needs to be moved to compute1, please see the below options.  (N.B. It won't be possible to operate on instrument data in both compute0 and compute1 simultaneously--each instrument data must have one allocation.)  There are a few possible strategies for getting instrument data to compute1.
 
 ### From an Existing storage0 Project Disk
 
@@ -131,7 +131,7 @@ If data is manually moved to storage1, the disk allocation and (if applicable) b
 ### Directly from LIMS
 
 #### Using the GMS to move the data
-If you have permissions to see the files in the original LIMS locations, it's possible to use the `import-data-from-lims` command to pull the data directly to storage1 via this new features added in https://github.com/genome/genome/pull/1984. (The above-noted RIS instructions should be used to set up the SSH server.)
+If you have permissions to see the files in the original LIMS locations, it's possible to use the `import-data-from-lims` command to pull the data directly to storage1. (The above-noted RIS instructions should be used to set up the SSH server.)
 
 #### Manually moving the data
 If instead the data are manually copied to a storage1 location, the GMS will need to be informed about the location. Use a directory named instrument_data/$ID within the designated GMS space you previously created where $ID is the ID of the instrument data entity.  Then run a command like this one:
