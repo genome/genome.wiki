@@ -145,6 +145,8 @@ genome disk allocation import \
 ```
 If the instrument data includes a BAM file, additionally run `genome instrument-data solexa update bam-path`.
 
+(For older data that already had a bam_path pointing to the LIMS location, this update command will not work.  In this specific circumstance this command should update the bam_path: `genome disk allocation list -f owner_id=INSTRUMENT_DATA_ID --show _update_owner_for_move`.  If there is an existing storage0 allocation, it should be transferred instead of using this import process.)
+
 ## Automated Processing (CQID)
 
 Until there is a way to run Jenkins or cron tasks in compute1, this continues to happen in compute0 via genome-ci.gsc.wustl.edu.  If menu items were used, they will be "concretized" here on the storage0 side and a future synchronization will bring them to storage1.
