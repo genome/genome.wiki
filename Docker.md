@@ -27,7 +27,7 @@ The GMS requires certain env variables to be set for the respective docker image
 Add this to your `.bashrc`:
 
 ```bash
-PATH=$PATH:/storage1/fs1/bga/Active/gmsroot/gc2560/core/env/v2/bin
+export PATH=$PATH:/storage1/fs1/bga/Active/gmsroot/gc2560/core/env/v2/bin
 if [[ -f /gscmnt/gc2560/core/env/v2/bashrc ]]; then
   source /gscmnt/gc2560/core/env/v2/bashrc
 fi
