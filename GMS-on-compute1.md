@@ -16,7 +16,7 @@ The GMS will need a directory within your storage1 space in which to write resul
 
 ### Creating GMS Disk Groups
 
-There is no command-line interface to do this.  It is recommended to ask for assistance in setting up the disk groups (via Slack or a BGAS JIRA issue).  The Perl code to generate a disk group looks something like:
+There is no command-line interface to do this.  It is recommended to ask for assistance in setting up the disk groups (via Slack or a Github issue under the "bga-support" repo).  The Perl code to generate a disk group looks something like:
 
 ```perl
 Genome::Disk::Group->create(
