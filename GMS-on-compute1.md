@@ -60,11 +60,9 @@ Genome::Disk::Assignment->create(
 
 # Setting up the Analysis Project
 
-For now, continue to use compute0 to set up the analysis project.
-
 ## Creating the Project
 
-The prod-builder user does not exist in compute1, so all projects should use --environment ad-hoc.  Otherwise this should be unchanged from normal practice for an [[Analysis Project (AnP)| Analysis Project]].
+Create the project from a GMS image on compute1.  To make use of the automated build processing, you can use `--environment prod-builder` as with compute0.  If run from compute1, this will set the Analysis Project to use the `mgi-svc-bga-run` user.  (For this to work, that user will need to be granted access to your compute group as well as the disk group listed in the project configuration.)  If you plan to launch builds manually, choose `--environment ad-hoc` instead.
 
 ## Adding Configuration
 
@@ -152,11 +150,11 @@ If the instrument data includes a BAM file, additionally run `genome instrument-
 Until there is a way to run Jenkins or cron tasks in compute1, this continues to happen in compute0 via genome-ci.gsc.wustl.edu.  If menu items were used, they will be "concretized" here on the storage0 side and a future synchronization will bring them to storage1.
 ## Doomed Builds (BQM)
 
-After CQID runs, it will automatically queue builds for any models it interacted with.  The launcher for queued models also currently runs on genome-ci, so these builds cannot succeed when a compute1 configuration is used.  They will need to be manually abandoned.
+After CQID runs, it will automatically queue builds for any models it interacted with.  If `--environment prod-builder` was used when creating the project, the system will launch builds for you as the `mgi-svc-bga-run` user.  If `--environment ad-hoc` was used, the system will try to launch builds, but it will fail to do so.  (The compute1 system does not allow us to act as other users, so it cannot launch the build jobs on your behalf.  It may produce unstartable builds that you will have to abandon manually.)
 
 # Running Builds
 
-Before starting builds, ensure that the AnP configuration has been synchronized to storage1--especially the environment file.
+Before starting builds, ensure that the AnP configuration has been synchronized to storage1--especially the environment file.  There is an automated process in place to perform this synchronization, so this is a double-check to make sure you're ready to proceed.
 
 ## Setting up your Environment
 
@@ -168,4 +166,5 @@ For now, builds must be run using LSF's "docker0" wrapper instead of the newer d
 
 ## Starting a Build
 
-First, launch a gsub image with the relevant mounts as mentioned above.  From within the gsub image, first `cd` into the lib/perl directory of the GMS snapshot you wish to use.  For the current production snapshot, use `/gsc/scripts/opt/genome/current/pipeline/lib/perl`.  Then `genome model build start` should be all you need.  The command will accept a build ID, model, or even an analysis project to start a build for everything at once.
+If you're using the `mgi-svc-bga-run` user, this will happen automatically!  To manually launch a build as yourself:
+First launch a gsub image with the relevant mounts as mentioned above.  From within the gsub image, first `cd` into the lib/perl directory of the GMS snapshot you wish to use.  For the current production snapshot, use `/gsc/scripts/opt/genome/current/pipeline/lib/perl`.  Then `genome model build start` should be all you need.  The command will accept a build ID, model, or even an analysis project to start a build for everything at once.
