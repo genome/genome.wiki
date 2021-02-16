@@ -75,7 +75,7 @@ There are some additional environment fields necessary on compute1.  A configura
 ```yaml
 disk_group_models: "example_gms"
 disk_group_alignments: "example_gms"
-lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-8)"
+lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-10)"
 cwl_runner: cromwell
 cromwell_server: "hsqldb:tmp"
 workflow_builder_backend: simple
@@ -103,7 +103,7 @@ To avoid deadlocks, be careful when setting job group limits, so that it isn't p
 Newer versions of Cromwell have better call caching mechanisms.  There is a special configuration setup you can try to take advantage of this.
 
 ```yaml
-lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-8)"
+lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-10)"
 cromwell_call_caching: 1
 cromwell_server: "hsqldb:tmp"
 ```
