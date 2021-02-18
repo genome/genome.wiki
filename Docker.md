@@ -14,7 +14,7 @@ There are currently two environments to choose from:
 | Legacy | compute0 | August 4th, 2020 | `registry.gsc.wustl.edu/genome/genome_perl_environment` |
 | Legacy | compute1 | August 4th, 2020 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-legacy` |
 | Modern | compute0 | May 12th, 2020 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute0-24` |
-| Modern | compute1 | September 23rd, 2020 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-8` (hsqldb only--stick to version `compute1-3` for mysql) |
+| Modern | compute1 | December 3rd, 2020 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-10` (hsqldb only--stick to version `compute1-3` for mysql) |
 
 # gsub
 
