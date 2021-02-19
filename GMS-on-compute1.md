@@ -160,6 +160,8 @@ Before starting builds, ensure that the AnP configuration has been synchronized 
 
 Since compute1 does not mount any volumes by default, you will need to ensure you specify to mount your home directory as well as any compute1 allocations specified in the project configuration.  (The gsub command will handle mounting the core GMS data (such as reference sequences) for you.)  These mounts should match the physical path in the GMS disk volumes.  Mounts can be specified either via LSF_DOCKER_VOLUMES or the -v option to gsub.  (See [Docker Wrapper Environment Variables](https://confluence.ris.wustl.edu/display/RSUM/Docker+Wrapper+Environment+Variables) in the RIS User Manual for more on how to specify mounts.)
 
+For a quick way to determine which mounts the system thinks it'll need for your Analysis Project, you can use `genome analysis-project possible-volumes`.  Once you get the list, you can start a new `gsub` session with these mounts added.
+
 ## Dealing with Known Issues
 
 For now, builds must be run using LSF's "docker0" wrapper instead of the newer default "docker1".  (You may have noticed the use of "docker0" in the AnP configuration above.)  To make this change in the Cromwell configuration requires a tweak to the GMS code.  (Specifically, [this line of Run.pm](https://github.com/genome/genome/blob/f6262bd94b2dad39d2580b39b94a8283ac744387/lib/perl/Genome/Model/CwlPipeline/Command/Run.pm#L294) must be updated to say docker0 instead of docker.)  This tweak is in the current snapshot on compute1, but be sure to include it in your configuration!
