@@ -1,6 +1,6 @@
 # Prerequisites
 
-All of this assumes you already have access to compute1 and some space in storage1 from RIS.  If that's not true, start with the RIS [User Manual](https://confluence.ris.wustl.edu/display/RSUM/User+Manual) for getting set up with compute and storage access before using this guide.
+All of this assumes you already have access to compute1 and some space in storage1 from RIS.  If that's not true, start with the RIS [User Manual](https://docs.ris.wustl.edu/) for getting set up with compute and storage access before using this guide.
 
 ## Running Commands (Listers, etc.)
 
@@ -121,7 +121,7 @@ The GMS LIMS Synchronization attempts to pull instrument data files from LIMS in
 ### From an Existing storage0 Project Disk
 
 #### Using the GMS to move the data
-If the data was already imported into the GMS, then the allocation needs to be transferred to a storage1 location before its use.  The `genome disk allocation transfer` command can be used for this purpose.  It relies on setting up an SSH server following these RIS directions: [Copying Data Between Compute Clusters](https://confluence.ris.wustl.edu/display/RSUM/Copying+Data+Between+Compute+Clusters).  The command will take care of performing the move to the other cluster and updating the necessary database records in the GMS.
+If the data was already imported into the GMS, then the allocation needs to be transferred to a storage1 location before its use.  The `genome disk allocation transfer` command can be used for this purpose.  It relies on setting up an SSH server following these RIS directions: [Copying Data Between Compute Clusters](https://docs.ris.wustl.edu/doc/compute/recipes/data-between-computes.html).  The command will take care of performing the move to the other cluster and updating the necessary database records in the GMS.
 
 #### Manually moving the data
 If data is manually moved to storage1, the disk allocation and (if applicable) bam_path property will need to be updated.  For the disk allocation, the mount_path, disk_group_name, and group_subdirectory are the most likely values to change.  (The subdirectory should match the value in the disk group and the mount path should match the value in the disk volume.  Check the resulting absolute_path to make sure it matches where the data now resides.)
@@ -158,7 +158,7 @@ Before starting builds, ensure that the AnP configuration has been synchronized 
 
 ## Setting up your Environment
 
-Since compute1 does not mount any volumes by default, you will need to ensure you specify to mount your home directory as well as any compute1 allocations specified in the project configuration.  (The gsub command will handle mounting the core GMS data (such as reference sequences) for you.)  These mounts should match the physical path in the GMS disk volumes.  Mounts can be specified either via LSF_DOCKER_VOLUMES or the -v option to gsub.  (See [Docker Wrapper Environment Variables](https://confluence.ris.wustl.edu/display/RSUM/Docker+Wrapper+Environment+Variables) in the RIS User Manual for more on how to specify mounts.)
+Since compute1 does not mount any volumes by default, you will need to ensure you specify to mount your home directory as well as any compute1 allocations specified in the project configuration.  (The gsub command will handle mounting the core GMS data (such as reference sequences) for you.)  These mounts should match the physical path in the GMS disk volumes.  Mounts can be specified either via LSF_DOCKER_VOLUMES or the -v option to gsub.  (See [Docker Wrapper Environment Variables](https://docs.ris.wustl.edu/doc/compute/recipes/docker-wrapper-env-vars.html) in the RIS User Manual for more on how to specify mounts.)
 
 For a quick way to determine which mounts the system thinks it'll need for your Analysis Project, you can use `genome analysis-project possible-volumes`.  Once you get the list, you can start a new `gsub` session with these mounts added.
 
