@@ -66,7 +66,7 @@ Create the project from a GMS image on compute1.  To make use of the automated b
 
 ## Adding Configuration
 
-Configuration files must be added from compute0 for now.  The core GMS disk in storage1 is locked down, so there won't be permissions to store the files directly.  Additionally during the transition period we must perform regular synchronization between the two clusters, so it's better if only one of them changes!  Otherwise model configuration files can be created and added as normal.
+If you have access, the most straightforward way to add configuration is from compute0 for now.  The core GMS disk in storage1 is locked down, so there won't be permissions to store the files directly. During the transition period we must perform regular synchronization between the two clusters, so it's better if only one of them changes!  If you only have compute1 access, then a workaround is to set the `XGENOME_DISK_GROUP_REFERENCES` environment variable to your storage1 space before adding the configuration.  If `mgi-svc-bga-run` has access to your storage space, we can then move it from there to the core disk in the future.
 
 ### Example Environment Configuration
 
