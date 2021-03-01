@@ -96,7 +96,7 @@ Then these job groups will be used (where $USER is whoever launched the build):
 - /example/gms/$USER/workers - for workflow steps to execute
 
 
-To avoid deadlocks, be careful when setting job group limits, so that it isn't possible for the "process" group to occupy all of the slots.
+To avoid deadlocks, be careful when setting job group limits, so that it isn't possible for the "process" group to occupy all of the slots.  For more info on job groups, see the [RIS LSF documentation](https://docs.ris.wustl.edu/doc/compute/recipes/job-execution-examples.html#job-groups).
 
 ### Call Caching Support
 
