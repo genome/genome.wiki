@@ -16,47 +16,35 @@ The GMS will need a directory within your storage1 space in which to write resul
 
 ### Creating GMS Disk Groups
 
-There is no command-line interface to do this.  It is recommended to ask for assistance in setting up the disk groups (via Slack or a Github issue under the "bga-support" repo).  The Perl code to generate a disk group looks something like:
+There are three pieces of information necessary to create a new group: name, the desired subdirectory for GMS data, and the AD/Unix group that owns the space. 
 
-```perl
-Genome::Disk::Group->create(
-  name         => 'example_gms', #a unique name for this group
-  subdirectory => 'gmsroot',     #the directory chosen above for where the GMS should write results
-  setgid       => 0,             #always 0--this value is obsolete in storage1
-  unix_uid     => 0,             #always 0--this value is obsolete in storage1
-  unix_gid     => 9999999,       #a value for this can be found by running `getent group storage-example` where "storage-example" is the storage group for the space
-  permissions  => 770,           #always 770--this value is obsolete in storage1
-);
+* A name for the group. It is recommended to use the name example_gms to correspond to /storage1/fs1/example so long as this doesn't conflict with any existing storage0 disk groups.  Additionally there should be a second group, example_scratch, that will point the corresponding /scratch1/fs1/example space.  (The scratch space is strongly recommended to avoid dealing with the cache layer while builds are running.)
+* A subdirectory. The most common subdirectory name is `gmsroot`, but another name is acceptable if preferred.
+* The name of the group that controls the disk space.  For storage1 space, this is generally named like `storage-GROUP`.  For scratch1 space, this is generally named like `compute-GROUP`.  Running the `mmgetacl` command on the top level of the space can help provide a clue which group owns a given space.
+
+Once the necessary information has been gathered, the command to create a disk group is:
+
+```bash
+genome disk group create --name [name] --subdirectory [path] --unix-group [group-name]
 ```
-It is recommended to use the name example_gms to correspond to /storage1/fs1/example so long as this doesn't conflict with any existing storage0 disk groups.  Additionally there should be a second group, example_scratch, that will point the corresponding /scratch1/fs1/example space.  (The scratch space is strongly recommended to avoid dealing with the cache layer while builds are running.)
+
+This command must be run from a location where the Unix group in question is visible (e.g., via `getent group [group-name]`).  There is no command for correcting mistakes in group creation, so double-check the values before running!  Corrections or revisions must be undertaken using Perl code directly.
 
 ### Creating GMS Disk Volumes
 
-Once disk groups exist in the GMS database similarly volumes must be created.  As before it is recommended to ask for assistance in setting up the disk volumes.  The Perl code to generate a disk volume looks something like:
+Once disk groups exist in the GMS database similarly volumes must be created.  For this, the required info is:
+* The mount path.  This is the absolute path to the storage allocation, like `/storage1/fs1/example/Active`, that contains the subdirectory defined for the group. Do not include any trailing slashes.
+* The size of the disk (in kilobytes).  This is a logical limit to help prevent the GMS from continuing to launch new tasks when the disk is close to full.  For scratch1, this is often set to `297963356160`.  For storage1, use a value less than or equal to the total reserved size of the space.  (For example, if using the free 5TB tier, convert to kilobytes by multiplying by 1024 thrice yielding `5368709120`.)
+* A hostname.  For storage1 and scratch1 spaces, use `storage1.ris.wustl.edu`.
+* The physical path.  This usually matches the mount path.  It may be impossible to choose a correct value for this if the mount path has lots of extra layers of directories (like `/storage1/fs1/example/Active/extra/extra/extra`) in it.
+* The disk group.  The name of an existing disk group on storage1.
 
+The command that takes this information is:
 ```perl
-Genome::Disk::Volume->create(
-  mount_path    => '/storage1/fs1/example/Active', #this should point to the path where the subdirectory named in the disk group is located
-  total_kb      => 1,                              #this should come from the total size of the storage1 space provisioned by RIS (in binary kilobytes, so multiply using 1024s when converting)
-  hostname      => 'storage1.ris.wustl.edu',       #always "storage1.ris.wustl.edu" for storage1 allocations
-  physical_path => '/storage1/fs1/example/Active', #this should point to the "top level" of the allocation where the quota is set.  This is what needs to be mounted in the LSF_DOCKER_VOLUMES.
-  disk_status   => 'active',                       #always "active" so long as this disk currently exists
-  can_allocate  => 1,                              #set to "1" if the GMS can use this volume for new data
-);
+genome disk volume create --mount-path [path] --total-kb [size] --hostname [server] --physical-path [path] --disk-group [group]
 ```
 
-It is possible to have multiple disk volumes within a group.  If they will share a storage allocation, note that the mount paths must be unique for each volume.  This will most likely involve an additional level of directories.
-
-### Adding the Volume to the Group
-
-One last snippet of Perl brings the two together:
-
-```perl
-Genome::Disk::Assignment->create(
-  volume_id => $disk_volume->id, #the ID of the newly created volume, from above
-  group_id  => $disk_group->id,  #the ID of the newly created group, from above
-);
-```
+This command must be run from a location with the volume mounted (e.g., via the `-v` option to `gsub`).  As with the group create command above, double-check the values because there is no undo or edit command!  Corrections or revisions must be undertaken using Perl code directly.
 
 # Setting up the Analysis Project
 
