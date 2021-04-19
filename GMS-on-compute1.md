@@ -100,6 +100,17 @@ The key addition is the new `cromwell_call_caching: 1` in the configuration.  Be
 
 This call caching will be on a per-build basis. If a build fails, you can try to pick up from where it left off by using `genome model cwl-pipeline restart`.  However results will not be used in any other builds.
 
+### Compute Condo
+
+By default, the GMS will send all jobs to the `general` queue on compute1.  If you have a compute condo and want to take advantage of it, add these two items to your environment config file:
+
+```yaml
+lsf_queue_build_worker: "general"
+lsf_queue_build_worker_alt: "general"
+```
+
+Replace `general` with the desired queue for your compute condo.
+
 # Instrument Data Processing and Model Creation
 
 ## Migrating the Instrument Data
