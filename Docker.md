@@ -11,8 +11,8 @@ There are currently two environments to choose from:
 # Docker Image
 | Label | Cluster |  Updated | Latest Image |
 | ----- | ------- | ------- | ------------ |
-| Legacy | compute0 | August 4th, 2020 | `registry.gsc.wustl.edu/genome/genome_perl_environment` |
-| Legacy | compute1 | August 4th, 2020 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-legacy` |
+| Legacy | compute0 | April 27th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:legacy` |
+| Legacy | compute1 | April 27th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:legacy` |
 | Modern | compute0 | April 23rd, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute0-27` |
 | Modern | compute1 | April 23rd, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-23` (but don't use this version with our mysql server) |
 
