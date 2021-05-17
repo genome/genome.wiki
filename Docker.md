@@ -22,6 +22,16 @@ The GMS requires certain env variables to be set for the respective docker image
 
 `gsub -h` ("help" option will present various parameters)
 
+## compute0 setup
+
+Add this to your `.bashrc`:
+
+```bash
+#these are for GMS images
+PATH=$PATH:/gscmnt/gc2560/core/env/v1/bin
+source /gscmnt/gc2560/core/env/v1/bashrc
+```
+
 ## compute1 setup
 
 Add this to your `.bashrc`:
