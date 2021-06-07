@@ -54,7 +54,7 @@ Create the project from a GMS image on compute1.  To make use of the automated b
 
 ## Adding Configuration
 
-If you have access, the most straightforward way to add configuration is from compute0 for now.  The core GMS disk in storage1 is locked down, so there won't be permissions to store the files directly. During the transition period we must perform regular synchronization between the two clusters, so it's better if only one of them changes!  If you only have compute1 access, then a workaround is to set the `XGENOME_DISK_GROUP_REFERENCES` environment variable to your storage1 space before adding the configuration.  If `mgi-svc-bga-run` has access to your storage space, we can then move it from there to the core disk in the future.  (A similar trick can be employed if new processing profiles are to be created.)
+The core GMS disk in storage1 is locked down, so there won't be permissions to store the files directly.  The commands for adding configuration thus stage the configuration to a GCP bucket and an automated process copies it to the core volume.  This means there will be a short delay after adding configuration before it can be used.
 
 ### Example Environment Configuration
 
@@ -63,7 +63,7 @@ There are some additional environment fields necessary on compute1.  A configura
 ```yaml
 disk_group_models: "example_gms"
 disk_group_alignments: "example_gms"
-lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-10)"
+lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-28)"
 cwl_runner: cromwell
 cromwell_server: "hsqldb:tmp"
 workflow_builder_backend: simple
@@ -91,7 +91,7 @@ To avoid deadlocks, be careful when setting job group limits, so that it isn't p
 Newer versions of Cromwell have better call caching mechanisms.  There is a special configuration setup you can try to take advantage of this.
 
 ```yaml
-lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-10)"
+lsb_sub_additional: "docker0(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-28)"
 cromwell_call_caching: 1
 cromwell_server: "hsqldb:tmp"
 ```
