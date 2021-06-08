@@ -82,7 +82,10 @@ genome analysis-project view --fast "Example Analysis Project for Somatic Pipeli
 Environment config: /gscmnt/gc2560/core/analysis_project/1234567890abcdef1234567890abcdef
 ```
 
-Under that directory will be `genome/config.yaml`.  It will need to be edited to add any of the necessary lines for running this pipeline.  Note that "legacy" pipelines and CWL pipelines CANNOT be mixed in the same analysis project, as legacy pipelines require a different docker image in the configuration.  Similarly compute0 and compute1 configurations cannot be mixed within a single project.
+Under that directory will be `genome/config.yaml`.  It will need to be replaced with an updated version edited to add any of the necessary lines for running this pipeline.  (Note that "legacy" pipelines and CWL pipelines CANNOT be mixed in the same analysis project, as legacy pipelines require a different docker image in the configuration.  Similarly compute0 and compute1 configurations cannot be mixed within a single project.)  Once you have an updated environment file ready, it can be put into place with:
+```bash
+genome analysis-project update-environment-file "Example Analysis Project for Somatic Pipeline Walkthrough" updated-environment.yaml
+```
 
 ## Add Subject Mappings
 
