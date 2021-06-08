@@ -19,13 +19,13 @@ The GMS will need a directory within your storage1 space in which to write resul
 There are three pieces of information necessary to create a new group: name, the desired subdirectory for GMS data, and the AD/Unix group that owns the space. 
 
 * A name for the group. It is recommended to use the name example_gms to correspond to /storage1/fs1/example so long as this doesn't conflict with any existing storage0 disk groups.  Additionally there should be a second group, example_scratch, that will point the corresponding /scratch1/fs1/example space.  (The scratch space is strongly recommended to avoid dealing with the cache layer while builds are running.)
-* A subdirectory. The most common subdirectory name is `gmsroot`, but another name is acceptable if preferred.
+* A subdirectory. This is the name of a directory that will be created inside the mount path for a volume. The most common subdirectory name is `gmsroot`, but another name is acceptable if preferred.
 * The name of the group that controls the disk space.  For storage1 space, this is generally named like `storage-GROUP`.  For scratch1 space, this is generally named like `compute-GROUP`.  Running the `mmgetacl` command on the top level of the space can help provide a clue which group owns a given space.
 
 Once the necessary information has been gathered, the command to create a disk group is:
 
 ```bash
-genome disk group create --name [name] --subdirectory [path] --unix-group [group-name]
+genome disk group create --name [name] --subdirectory [dirname] --unix-group [group-name]
 ```
 
 This command must be run from a location where the Unix group in question is visible (e.g., via `getent group [group-name]`).  There is no command for correcting mistakes in group creation, so double-check the values before running!  Corrections or revisions must be undertaken using Perl code directly.
