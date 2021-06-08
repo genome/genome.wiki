@@ -50,7 +50,7 @@ This command must be run from a location with the volume mounted (e.g., via the 
 
 ## Creating the Project
 
-Create the project from a GMS image on compute1.  To make use of the automated build processing, you can use `--environment prod-builder` as with compute0.  If run from compute1, this will set the Analysis Project to use the `mgi-svc-bga-run` user.  (For this to work, that user will need to be granted access to your compute group as well as the disk group listed in the project configuration.)  If you plan to launch builds manually, choose `--environment ad-hoc` instead.
+Create the project from a GMS image on compute1.  To make use of the automated build processing, you can use `--environment prod-builder` as with compute0.  If run from compute1, this will set the Analysis Project to use the `mgi-svc-bga-run` user.  (For this to work, that user will need to be granted access to your compute group as well as the disk group listed in the project configuration.)  If you plan to launch builds manually, choose `--environment ad-hoc` instead.  (For an example of setting up an analysis project, see the [[CWL Somatic Pipeline Walkthrough]].)
 
 ## Adding Configuration
 
