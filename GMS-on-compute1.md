@@ -36,7 +36,7 @@ Once disk groups exist in the GMS database similarly volumes must be created.  F
 * The mount path.  This is the absolute path to the storage allocation, like `/storage1/fs1/example/Active`, that contains the subdirectory defined for the group. Do not include any trailing slashes.
 * The size of the disk (in kilobytes).  This is a logical limit to help prevent the GMS from continuing to launch new tasks when the disk is close to full.  For scratch1, this is often set to `297963356160`.  For storage1, use a value less than or equal to the total reserved size of the space.  (For example, if using the free 5TB tier, convert to kilobytes by multiplying by 1024 thrice yielding `5368709120`.)
 * A hostname.  For storage1 and scratch1 spaces, use `storage1.ris.wustl.edu`.
-* The physical path.  This usually matches the mount path.  It may be impossible to choose a correct value for this if the mount path has lots of extra layers of directories (like `/storage1/fs1/example/Active/extra/extra/extra`) in it.
+* The physical path.  This should match the mount path.  (In some rare circumstances it may need to differ, but this will make certain things not work as expected.)
 * The disk group.  The name of an existing disk group on storage1.
 
 The command that takes this information is:
@@ -44,7 +44,7 @@ The command that takes this information is:
 genome disk volume create --mount-path [path] --total-kb [size] --hostname [server] --physical-path [path] --disk-group [group]
 ```
 
-This command must be run from a location with the volume mounted (e.g., via the `-v` option to `gsub`).  As with the group create command above, double-check the values because there is no undo or edit command!  Corrections or revisions must be undertaken using Perl code directly.
+This command must be run from a location with the exact mount path mounted (e.g., via the `-v` option to `gsub`).  As with the group create command above, double-check the values because there is no undo or edit command!  Corrections or revisions must be undertaken using Perl code directly.
 
 # Setting up the Analysis Project
 
