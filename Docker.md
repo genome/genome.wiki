@@ -31,6 +31,8 @@ Add this to your `.bashrc`:
 PATH=$PATH:/gscmnt/gc2560/core/env/v1/bin
 source /gscmnt/gc2560/core/env/v1/bashrc
 ```
+Note that on compute0, by default `/gsc/bin` may appear in your `PATH` before `/usr/bin`.  This can lead to weird errors in the "modern" images because software in `/gsc/bin` was compiled for a very old version of Ubuntu.  If you see errors about missing executables or linked libraries you may wish to modify your `PATH` to put `/usr/bin` first or only include `/gsc/bin` in the legacy image.
+
 
 ## compute1 setup
 
