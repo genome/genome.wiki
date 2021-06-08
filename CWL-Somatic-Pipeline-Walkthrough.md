@@ -7,6 +7,11 @@ If this is a new project, create an new Analysis Project:
 ```bash
 genome analysis-project create --name "Example Analysis Project for Somatic Pipeline Walkthrough" --environment prod-builder
 ```
+and then, from this prompt, enter "y" to choose a configuration:
+```
+Would you like to add configuration from the preset config menu items?
+Reply with (y)es, add config / (n)o, start with no config:
+```
 
 If this is an existing project, then add a new menu item:
 ```bash
