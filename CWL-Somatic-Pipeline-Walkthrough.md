@@ -72,6 +72,7 @@ lsb_sub_additional: "docker(registry.gsc.wustl.edu/apipe-builder/genome_perl_env
 cwl_runner: cromwell
 workflow_builder_backend: simple
 ```
+For more info on configuration for compute1, see [[Example Environment Configuration for GMS on compute1|GMS on compute1#Example Environment Configuration]].
 
 For a new analysis project, save your environment file with the correct disk groups and then add it to the project.  If `environment.yaml` is in the current directory, this command adds it:
 ```bash
