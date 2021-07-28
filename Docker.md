@@ -13,8 +13,8 @@ There are currently two environments to choose from:
 | ----- | ------- | ------- | ------------ |
 | Legacy | compute0 | April 27th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:legacy` |
 | Legacy | compute1 | April 27th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:legacy` |
-| Modern | compute0 | May 16th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute0-30` |
-| Modern | compute1 | June 7th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-30` |
+| Modern | compute0 | June 27th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute0-31` |
+| Modern | compute1 | June 27th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-33` |
 
 # gsub
 
