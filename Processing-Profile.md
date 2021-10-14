@@ -30,6 +30,9 @@ use above 'Genome';
 use File::Spec;
 use YAML::XS;
 
+use JSON::PP;
+local $YAML::XS::Boolean = "JSON::PP";
+
 my $build_id = $ARGV[0]
     or die 'no build id';
 
@@ -62,13 +65,21 @@ my $ref_build = $ref->value_class_name->get($ref->value_id)
     or die 'no reference found for input';
 $cwl_inputs->{reference} = $ref_build->full_consensus_path('fa');
 
+$cwl_inputs->{something_true} = $JSON::PP::true;
+$cwl_inputs->{something_false} = $JSON::PP::false;
+
 my $yaml = File::Spec->join($build->data_directory, 'inputs.yaml');
 YAML::XS::DumpFile($yaml, $cwl_inputs);
 ```
 
 When the model input name and value matches exactly what the CWL input should be, the input processor can be used.  This script also includes an example of when the input isn't the same--in this case a reference build is the input and we're finding the FASTA to pass along as the CWL input.
 
-A caveat about boolean values. The Perl YAML writer can't handle writing boolean values, so if those are needed you will have to write them to the `inputs.yaml` manually.
+A caveat about boolean values: since Perl doesn't have a native boolean type you'll need to use the variables shown in the example above for the `something_true` and `something_false` inputs in order for them to be added to the YAML correctly.  Be sure these lines are right after the `use YAML::XS;` at the top:
+```perl
+use JSON::PP;
+local $YAML::XS::Boolean = "JSON::PP";
+```
+
 
 ## Legacy Processing Profiles
 These primarily include version numbers, parameters, and specifications for tools that are coded into the pipelines.  Although we no longer create these, the old processing profiles still exist as part of the record of what was previously run.
