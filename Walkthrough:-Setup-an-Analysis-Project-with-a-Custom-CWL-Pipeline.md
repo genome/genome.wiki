@@ -92,7 +92,7 @@ my $skip = $skip_input->value_id;
 
 my $cwl_inputs = {
     file => $bam_path,
-    skip => $skip? $YAML::PP::true : $YAML::PP::false,
+    skip => $skip? $JSON::PP::true : $JSON::PP::false,
 };
 
 my $yaml = File::Spec->join($build->data_directory, 'inputs.yaml');
