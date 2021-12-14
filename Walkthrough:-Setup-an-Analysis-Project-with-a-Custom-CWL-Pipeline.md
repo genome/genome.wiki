@@ -4,7 +4,7 @@ This is a walkthrough for setting up an Analysis Project to run a new, custom CW
 
 A processing profile is the way to register a CWL workflow with the GMS.  For more details on processing profiles, see [[here|Processing Profile]].
 
-## Preparing a directory.
+## Preparing a directory
 
 The GMS expects the CWL code for a workflow to be self-contained within a directory.  It will `rsync` this to the "core" disk as part of the processing profile creation.  This directory can generally be organized however you wish.  As an example, the `definitions` directory of the [analysis-workflows repo](https://github.com/genome/analysis-workflows) is commonly used for this.  For this walkthrough we're using a simple CWL workflow and tool:
 
