@@ -183,6 +183,7 @@ lsb_sub_additional: "docker(registry.gsc.wustl.edu/apipe-builder/genome_perl_env
 cwl_runner: "toil 5.5.0"
 workflow_builder_backend: simple
 ```
+Notice this specifies to use toil as the CWL runner.  Cromwell only supports CWL 1.0, so we use a different runner here for the CWL 1.2 feature (conditional execution) that we're using.  One caveat of our toil runner is that any docker image we use for a container must have be recent enough to support running python3 (`glibc` must be at least version 2.16, for example).  Python need not be installed in the container--an install in the GMS core volume will be used.
 
 ### `genome analysis-project add-environment-file`
 
