@@ -36,8 +36,10 @@ outputs:
 cwlVersion: v1.2
 class: Workflow
 inputs:
-    file: File
-    skip: boolean
+    file:
+        type: File
+    skip:
+        type: boolean
 requirements:
     - class: InlineJavascriptRequirement
 steps:
