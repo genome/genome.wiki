@@ -93,7 +93,7 @@ my ($skip_input) = grep { $_->name eq 'skip_run' } @build_inputs;
 my $skip = $skip_input->value_id;
 
 my $cwl_inputs = {
-    file => $bam_path,
+    file => {class => 'File', path => $bam_path},
     skip => $skip? $JSON::PP::true : $JSON::PP::false,
 };
 
