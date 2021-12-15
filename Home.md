@@ -64,3 +64,5 @@ Detailed analysis results are represented in files as defined by the bioinformat
 [[Processing Profile| Processing Profile]]
 
 [[GMS on compute1 | GMS on compute1]]
+
+[[Analysis Project]]
