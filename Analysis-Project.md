@@ -62,7 +62,7 @@ In this example the model will get two inputs, one called `fixed_value` set to `
 
 The `instrument_data_properties` section will also be used to split instrument data into different models, so in the above example if you have data for the same sample but with different `target_region_set_name`s, it would be split into different models instead of combined as it otherwise would be.  If the subject is set to a `taxon`, it'll be important to configure these instrument data properties to avoid combining all data together into a single model if that is undesirable.
 
-## Profile Item
+# Profile Item
 
 Once a config file (whether from a menu item or custom created) is added to an Analysis Project, it can be listed with `genome analysis-project show-config`.  A profile item will have a status indicating whether it will be used for analysis.
 
@@ -75,7 +75,22 @@ Once a config file (whether from a menu item or custom created) is added to an A
 * Only `active` configurations will be processed by the GMS automatically, but you can still run builds for `inactive` configurations by running the appropriate `genome model build` commands.
 * For `disabled` configurations, builds are prevented from starting and any existing builds are subject to being `abandoned` and having their associated data purged from the system without warning.
 
-## Status
+# Environment File
+
+The environment file is a special YAML file that provides information on what disk space and compute environment to use to run pipelines.  As an example:
+
+```YAML
+disk_group_models: "example_lab_gms"
+disk_group_alignments: "example_lab_gms"
+disk_group_scratch: "example_lab_scratch"
+lsb_sub_additional: "docker(registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:VERSION)"
+cwl_runner: "cromwell"
+workflow_builder_backend: simple
+lsf_user_group: "compute-example_lab"
+```
+For more information on what values to use for these in the compute1 environment, see the [[Setting up the Analysis Project section of the GMS on compute1|GMS on compute1#setting-up-the-analysis-project]] page.
+
+# Status
 
 The status of an Analysis Project is intended to be used to indicate its lifecycle.
 
