@@ -161,6 +161,8 @@ models:
            unique_id: id
 ```
 
+For more details on configuration files, see [[the config file section of the Analysis Project page|Analysis Project#config-file]].
+
 ### `genome analysis-project add-config-file`
 
 Now we'll add the configuration we made to the AnP:
