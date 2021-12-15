@@ -1,4 +1,4 @@
-This is a walkthrough for setting up an Analysis Project to run a new, custom CWL pipeline.  For an example walkthrough on how to use an existing official menu item, see instead the [[CWL Somatic Pipeline Walkthrough]].  This walkthrough will follow the case of using the compute1 cluster--some hints on that can be found [[here|GMS on compute1]].
+This is a walkthrough for setting up an [[Analysis Project]] to run a new, custom CWL pipeline.  For an example walkthrough on how to use an existing official menu item, see instead the [[CWL Somatic Pipeline Walkthrough]].  This walkthrough will follow the case of using the compute1 cluster--some hints on that can be found [[here|GMS on compute1]].
 
 # Creating a Processing Profile
 
