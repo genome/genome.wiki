@@ -11,10 +11,11 @@ cromwell_gcp_project: PROJECT
 cromwell_gcp_bucket: BUCKET
 cromwell_gcp_service_account: SERVER_SERVICE_ACCOUNT
 cromwell_gcp_server_memory_gb: 8
+cromwell_gcp_subnetwork: SUBNET
 ```
-where PROJECT, BUCKET, and SERVER_SERVICE_ACCOUNT are the names of the resources from step 1
+where PROJECT, BUCKET, SUBNET, and SERVER_SERVICE_ACCOUNT are the names of the resources from step 1
 `cromwell_gcp_server_memory_gb` is optional and defaults to 8GB but current implementation uses an in-memory store for GMS workflows. This has two important implications
 1. your server will need more memory for larger workflows, so be mindful of increasing this value when needed
-2. there is no persistent storage for a cache, so there is no cache for these runs (this will likely be implemented as an optional configuration later)
+2. there is no persistent storage for a cache, so there is no cache for these runs (this will likely be implemented as an optional configuration later). Once the VM terminates the run isn't stored anymore.
 
 Once your environment configuration yaml is modified, standard GMS interaction applies. Follow standard procedure for enabling an environment configuration
