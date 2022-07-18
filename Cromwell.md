@@ -107,7 +107,7 @@ Caused by: liquibase.exception.LockException: Could not acquire change log lock.
 
 Cromwell "helpfully" tries to automatically upgrade the database whenever it starts up.  If it is killed or fails in the middle of this process it can leave the database locked.  
 
-You'll see an entry corresponding to the error message, like:
+You'll see an entry corresponding to the error message in one of the lock tables, like:
 ```sql
 > SELECT * FROM DATABASECHANGELOGLOCK;
 +----+--------+---------------------+-----------------------------------------+
@@ -116,8 +116,7 @@ You'll see an entry corresponding to the error message, like:
 |  1 |       | 2019-02-28 11:13:34 | blade17-2-3.gsc.wustl.edu (172.17.0.18) |
 +----+--------+---------------------+-----------------------------------------+
 ```
-
-Deleting this row will unlock the database for a new cromwell run to start.
+(Another possible table for locks is `SQLMETADATADATABASECHANGELOGLOCK`.)  Deleting this row will unlock the database for a new cromwell run to start.
 
 ```sql
 DELETE FROM DATABASECHANGELOGLOCK WHERE ID = 1;
