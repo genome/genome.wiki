@@ -50,7 +50,7 @@ This command must be run from a location with the exact mount path mounted (e.g.
 
 ## Creating the Project
 
-Create the project from a GMS image on compute1.  To make use of the automated build processing, you can use `--environment prod-builder` as with compute0.  If run from compute1, this will set the Analysis Project to use the `mgi-svc-bga-run` user.  (For this to work, that user will need to be granted access to your compute group as well as the disk group listed in the project configuration.)  If you plan to launch builds manually, choose `--environment ad-hoc` instead.  (For an example of setting up an analysis project, see the [[CWL Somatic Pipeline Walkthrough]].)
+Create the project from a GMS image on compute1.  To make use of the automated build processing, you can use `--environment automated` as with compute0.  If run from compute1, this will set the Analysis Project to use the `mgi-svc-bga-run` user.  (For this to work, that user will need to be granted access to your compute group as well as the disk group listed in the project configuration.)  If you plan to launch builds manually, choose `--environment ad-hoc` instead.  (For an example of setting up an analysis project, see the [[CWL Somatic Pipeline Walkthrough]].)
 
 ## Adding Configuration
 
@@ -149,7 +149,7 @@ If the instrument data includes a BAM file, additionally run `genome instrument-
 Until there is a way to run Jenkins or cron tasks in compute1, this continues to happen in compute0 via genome-ci.gsc.wustl.edu.  If menu items were used, they will be "concretized" here on the storage0 side and a future synchronization will bring them to storage1.
 ## Doomed Builds (BQM)
 
-After CQID runs, it will automatically queue builds for any models it interacted with.  If `--environment prod-builder` was used when creating the project, the system will launch builds for you as the `mgi-svc-bga-run` user.  If `--environment ad-hoc` was used, the system will try to launch builds, but it will fail to do so.  (The compute1 system does not allow us to act as other users, so it cannot launch the build jobs on your behalf.  It may produce unstartable builds that you will have to abandon manually.)
+After CQID runs, it will automatically queue builds for any models it interacted with.  If `--environment automated` was used when creating the project, the system will launch builds for you as the `mgi-svc-bga-run` user.  If `--environment ad-hoc` was used, the system will try to launch builds, but it will fail to do so.  (The compute1 system does not allow us to act as other users, so it cannot launch the build jobs on your behalf.  It may produce unstartable builds that you will have to abandon manually.)
 
 # Running Builds
 
