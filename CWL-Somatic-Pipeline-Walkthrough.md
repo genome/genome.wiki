@@ -5,7 +5,7 @@ This page walks through setting up an Analysis Project using a menu item for Som
 
 If this is a new project, create an new Analysis Project:
 ```bash
-genome analysis-project create --name "Example Analysis Project for Somatic Pipeline Walkthrough" --environment prod-builder
+genome analysis-project create --name "Example Analysis Project for Somatic Pipeline Walkthrough" --environment automated
 ```
 and then, from this prompt, enter "y" to choose a configuration:
 ```
