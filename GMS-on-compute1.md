@@ -96,7 +96,7 @@ cromwell_call_caching: 1
 cromwell_server: "hsqldb:tmp"
 ```
 
-The key addition is the new `cromwell_call_caching: 1` in the configuration.  Be sure you're using a `hsqldb` setting fro `cromwell_server` in order for this to work.
+The key addition is the new `cromwell_call_caching: 1` in the configuration.  Be sure you're using a `hsqldb` setting for `cromwell_server` in order for this to work.
 
 This call caching will be on a per-build basis. If a build fails, you can try to pick up from where it left off by using `genome model cwl-pipeline restart`.  However results will not be used in any other builds.
 
