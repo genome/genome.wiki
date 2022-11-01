@@ -114,11 +114,6 @@ genome processing-profile create cwl-pipeline \
 ```
 The `--primary-docker-image` parameter is required, but this value won't be used since our CWL specifies a docker image to use in the `CommandLineTool` itself.  The primary docker image is only used for CWL steps that do not specify one.
 
-
-
-| ⚠️ | Due to access restrictions on storage1, it is not yet possible to run this command directly from compute1.  A new change to support this is coming soon; in the meantime compute0 access (or assistance from someone who has it) is required. |
-| --- | --- |
-
 # Creating the Analysis Project
 
 Similar to the [[somatic walkthrough|CWL Somatic Pipeline Walkthrough]], we'll need to create an Analysis Project and add configuration to it.
