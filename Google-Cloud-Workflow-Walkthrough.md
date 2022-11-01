@@ -6,7 +6,7 @@ To use the Google Cloud functionality in the GMS, you'll need to first have both
 
 ## Setting up a Processing Profile
 
-The GMS menu items are set up for running locally, so a non-menu item processing profile containing your WDL workflow will be required to run in GCP.  (For example, `Processing Profile: TEST Somatic Exome WDL Dec 2021 <ID: f73b1191d280495f94f39432dd38fe47>` has a suitable version of the Somatic Exome pipeline as seen in the CWL walkthrough.)
+The GMS menu items are set up for running locally, so a non-menu item processing profile containing your WDL workflow will be required to run in GCP.  See the [[processing profile section of the custom pipeline walkthrough|Walkthrough: Setup an Analysis Project with a Custom CWL Pipeline#creating-a-processing-profile]] for more on creating one.
 
 ## Setting up the Analysis Project
 
