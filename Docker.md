@@ -9,12 +9,19 @@ There are currently two environments to choose from:
 2. Modern - This environment supports both Workflow Execution Services (WES) Toil and Cromwell. The only currently supported model type is CwlPipeline. However, there are germline, somatic, RNA-seq and more pipelines to choose from.
 
 # Docker Image
-| Label | Cluster |  Updated | Latest Image |
-| ----- | ------- | ------- | ------------ |
-| Legacy | compute0 | April 27th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:legacy` |
-| Legacy | compute1 | April 27th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:legacy` |
-| Modern | compute0 | July 27th, 2021 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute0-31` |
-| Modern | compute1 | April 27th, 2023 | `registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute1-58` |
+| Label |  Updated | Latest Image |
+| ----- | ------- | ------------ |
+| Legacy | April 27th, 2021 | `ghcr.io/genome/genome_perl_environment:legacy` |
+| Modern | April 27th, 2023 | `ghcr.io/genome/genome_perl_environment:compute1-58` |
+| compute0 (discontinued) | July 27th, 2021 | ~`registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute0-31`~ |
+
+## Pulling the Image
+
+To pull images from the `ghcr.io` registry, you'll need to have a github account that is a member of any Github Organization linked to the WUSTL enterprise.  You can check if you are authorized by trying to visit the [`genome_perl_environment` package page](https://github.com/orgs/genome/packages/container/package/genome_perl_environment).
+
+To log into the docker registry with this account, you'll first need a [personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic) and then to [authorize it](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on).  Then this PAT can be used as the password for the `docker login` command.
+
+On compute1, there is a [special process for logging in via LSF](https://docs.ris.wustl.edu/doc/compute/recipes/docker-on-compute.html#log-into-public-or-private-registry).  Be sure your home directory is mounted during this process.
 
 # gsub
 
