@@ -1,0 +1,28 @@
+# Verify access
+
+To pull images from the `ghcr.io` registry, you'll need to have a github account that is a member of any Github Organization linked to the WUSTL enterprise.  You can check if you are authorized by trying to visit the [`genome_perl_environment` package page](https://github.com/orgs/genome/packages/container/package/genome_perl_environment).  If that page shows an error, the first step will be to ask for an invitation to the enterprise.
+
+# Create a Personal Access Token
+
+On you've verified you have access via your github account, the next step is to log into the docker registry with this account. You'll first need a [personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic) and then to [authorize it](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on).  Then this PAT can be used as the password for the `docker login` command.  The short version:
+
+1) Visit [this page](https://github.com/settings/tokens) and Generate a new classic token.
+2) Be sure to select the `write:packages` scope while creating the token.
+3) Copy down the token to use below.
+4) Choose "Configure SSO" and authorize the token for an organization in the WUSTL enterprise to which you belong.
+
+# Log into the registry on compute1
+
+On compute1, there is a [special process for logging in via LSF](https://docs.ris.wustl.edu/doc/compute/recipes/docker-on-compute.html#log-into-public-or-private-registry).  Be sure your home directory is mounted during this process.
+
+The short version:
+
+Run this, filling in your LSF group name in place of `${group_name}`. It will prompt for your github username. The password should be the token you copied down in step three above.
+
+```bash
+LSB_DOCKER_LOGIN_ONLY=1 \
+  LSB_DOCKER_LOGIN_SERVER=ghcr.io \
+  bsub -G ${group_name} -q general-interactive -Is -a 'docker_build' -- .
+```
+
+This should only need to be done once until the token expires.
