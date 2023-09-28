@@ -8,7 +8,7 @@ On you've verified you have access via your github account, the next step is to 
 
 1) Visit [this page](https://github.com/settings/tokens) and Generate a new classic token.
 2) Be sure to select the `write:packages` scope while creating the token.
-3) Copy down the token to use below.
+3) Copy down the token to use in the next section below. (Github will only show it to you once!)
 4) Choose "Configure SSO" and authorize the token for an organization in the WUSTL enterprise to which you belong.
 
 # Log into the registry on compute1
