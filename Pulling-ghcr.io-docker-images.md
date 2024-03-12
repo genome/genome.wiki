@@ -11,6 +11,10 @@ On you've verified you have access via your github account, the next step is to 
 3) Copy down the token to use in the next section below. (Github will only show it to you once!)
 4) Choose "Configure SSO" and authorize the token for an organization in the WUSTL enterprise to which you belong.
 
+To check that the token is set properly, visit the token page again and ensure that it shows `write:packages` and that the Authorize button has switched to a `Deauthorize` button, for example:
+
+![screenshot of a token that was successfully authorized](https://github.com/genome/genome/assets/187262/8768d788-ab76-4158-a5a9-d9727b4b6bf1)
+
 # Log into the registry on compute1
 
 On compute1, there is a [special process for logging in via LSF](https://docs.ris.wustl.edu/doc/compute/recipes/docker-on-compute.html#log-into-public-or-private-registry).  Be sure your home directory is mounted during this process.
