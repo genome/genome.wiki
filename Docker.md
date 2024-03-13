@@ -12,7 +12,7 @@ There are currently two environments to choose from:
 | Label |  Updated | Latest Image |
 | ----- | ------- | ------------ |
 | Legacy | April 27th, 2021 | `ghcr.io/genome/genome_perl_environment:legacy` |
-| Modern | December 15th, 2023 | `ghcr.io/genome/genome_perl_environment:compute1-67` |
+| Modern | March 13th, 2024 | `ghcr.io/genome/genome_perl_environment:compute1-71` |
 | compute0 (discontinued) | July 27th, 2021 | ~`registry.gsc.wustl.edu/apipe-builder/genome_perl_environment:compute0-31`~ |
 
 ## Pulling the Image
