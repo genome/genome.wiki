@@ -4,7 +4,7 @@ To pull images from the `ghcr.io` registry, you'll need to have a github account
 
 # Create a Personal Access Token
 
-On you've verified you have access via your github account, the next step is to log into the docker registry with this account. You'll first need a [personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic) and then to [authorize it](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on).  Then this PAT can be used as the password for the `docker login` command.  The short version:
+Once you've verified you have access via your github account, the next step is to log into the docker registry with this account. You'll first need a [personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic) and then to [authorize it](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on).  Then this PAT can be used as the password for the `docker login` command.  The short version:
 
 1) Visit [this page](https://github.com/settings/tokens) and Generate a new classic token.
 2) Be sure to select the `write:packages` scope while creating the token.
