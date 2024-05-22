@@ -1,6 +1,8 @@
 # Verify access
 
-To pull images from the `ghcr.io` registry, you'll need to have a github account that is a member of any Github Organization linked to the WUSTL enterprise.  You can check if you are authorized by trying to visit the [`genome_perl_environment` package page](https://github.com/orgs/genome/packages/container/package/genome_perl_environment).  If that page shows an error, the first step will be to ask for an invitation to an organization in the enterprise.  [These organizations typically represent individual groups, e.g. [WUSTL Oncology](https://github.com/wustl-oncology/) or [GTAC-MGI](https://github.com/gtac-mgi/) -- if your group doesn't have one, RIS can also help add an organization in the Enterprise for you.  See [the RIS Github Enterprise docs](https://docs.ris.wustl.edu/doc/research/ris-github-enterprise.html) for more info.]
+To pull images from the `ghcr.io` registry, you'll need to have a github account that is a member of any Github Organization linked to the WUSTL enterprise.  You can check if you are authorized by trying to visit the [`genome_perl_environment` package page](https://github.com/orgs/genome/packages/container/package/genome_perl_environment).
+
+If that page works, move on to creating a Personal Access Token below.  If instead it shows an error, the first step will be to ask for an invitation to an organization in the enterprise.  These organizations typically represent individual groups, e.g. [WUSTL Oncology](https://github.com/wustl-oncology/) or [GTAC-MGI](https://github.com/gtac-mgi/) -- if your group doesn't have one, RIS can also help add an organization in the Enterprise for you.  See [the RIS Github Enterprise docs](https://docs.ris.wustl.edu/doc/research/ris-github-enterprise.html) for more info.
 
 # Create a Personal Access Token
 
