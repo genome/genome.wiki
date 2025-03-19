@@ -32,3 +32,23 @@ LSB_DOCKER_LOGIN_ONLY=1 \
 ```
 
 This should only need to be done once until the token expires.
+
+# Log into the registry on compute2
+
+On compute2 there are two ways to load a docker image.  The directions for logging in vary based on which approach you're planning to use.
+## apptainer
+This command will log prompt for the token and save your credentials for future use.
+```bash
+ml apptainer #in case you haven't loaded the module yet
+apptainer registry login --username=$USERNAME docker://ghcr.io
+```
+## slurm (using pyxis plugin)
+The plugin for slurm expects to find a credential file at `~/.config/enroot/.credentials`. Create it using your editor of choice with the following format:
+```
+machine ghcr.io <username> password <token>
+```
+Replace `<username>` with your github username and `<token>` with the token.
+Note that this file is plaintext, so ensure the file permissions are set appropriately:
+```bash
+chmod -R go-rwx ~/.config/enroot/.credentials
+```
