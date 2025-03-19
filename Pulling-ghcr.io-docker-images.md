@@ -50,5 +50,5 @@ machine ghcr.io <username> password <token>
 Replace `<username>` with your github username and `<token>` with the token.
 Note that this file is plaintext, so ensure the file permissions are set appropriately:
 ```bash
-chmod -R go-rwx ~/.config/enroot/.credentials
+chmod go-rwx ~/.config/enroot/.credentials
 ```
