@@ -55,3 +55,14 @@ Notice that the source uses an old-style `/gscmnt` path--this is how the volume 
 ```bash
 export LSF_DOCKER_VOLUMES="$HOME:$HOME $LSF_DOCKER_VOLUMES"
 ```
+
+## compute2 setup
+
+Add this to your `.bashrc`:
+
+```bash
+export PATH=$PATH:/storage1/fs1/bga/Active/gmsroot/gc2560/core/env/compute2/bin
+if [[ -f /gscmnt/gc2560/core/env/compute2/bashrc ]]; then
+  source /gscmnt/gc2560/core/env/compute2/bashrc
+fi
+```
