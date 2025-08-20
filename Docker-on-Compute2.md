@@ -109,7 +109,7 @@ RUN mkdir -p /etc/slurm/plugstack.conf.d \
 This still requires some mounts to be included in order for the commands inside the container to communicate with the host.  If the above Dockerfile example is used, the SLURM configuration should be mounted to `/etc/slurm/slurm.conf` inside the container.
 
 ```bash
-apptainer exec --bind "/var/lib/sss/pipes,/etc/passwd,/run/munge,/cm/shared/apps/slurm/var/etc/compute2/slurm.conf:/etc/slurm/slurm.conf" "docker://ghcr.io/genome/genome_perl_environment:compute2-beta" /bin/bash -l
+apptainer exec --bind "/var/lib/sss/pipes,/etc/passwd,/run/munge,/cm/shared/apps/slurm/var/etc/compute2/slurm.conf:/etc/slurm/slurm.conf" --env "SLURM_CONF=/etc/slurm/slurm.conf" "docker://ghcr.io/genome/genome_perl_environment:compute2-beta" /bin/bash -l
 sinfo
 ```
 
