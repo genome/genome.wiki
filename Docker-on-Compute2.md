@@ -63,6 +63,10 @@ apptainer exec --bind "/var/lib/sss/pipes,/etc/passwd,/cm,/run/munge,/lib64/libm
 sinfo
 ```
 
+### Notes
+
+For full functionality you may still need certain modules to be installed within the Docker image, like `libnss-sss`.
+
 ## Compile SLURM into the docker image
 
 This is the recommended best practice in the official RIS documentation.
