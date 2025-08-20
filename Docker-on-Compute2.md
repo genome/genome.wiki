@@ -50,7 +50,7 @@ apptainer exec --bind "/storage2/fs1/example/Active:/storage2/fs1/example/Active
 
 # Submitting jobs from within containers
 
-On compute1, a directory containing `bsub` and associated commands was automatically mounted for use.  There is not currently an equivalent functionality, so slurm has to be included manually.  There is an official RIS [https://washu.atlassian.net/wiki/spaces/RUD/pages/2145714313/Using+Slurm+in+Containers](Using Slurm in Containers) page.  As of this writing, its directions are incomplete for getting this working.  There are a couple options.
+On compute1, a directory containing `bsub` and associated commands was automatically mounted for use.  There is not currently an equivalent functionality, so slurm has to be included manually.  There is an official RIS [Using Slurm in Containers](https://washu.atlassian.net/wiki/spaces/RUD/pages/2145714313/Using+Slurm+in+Containers) page.  As of this writing, its directions are incomplete for getting this working.  There are a couple options.
 
 ## Borrow the module from the cluster
 
