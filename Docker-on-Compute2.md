@@ -112,3 +112,7 @@ This still requires some mounts to be included in order for the commands inside 
 apptainer exec --bind "/var/lib/sss/pipes,/etc/passwd,/run/munge,/cm/shared/apps/slurm/var/etc/compute2/slurm.conf:/etc/slurm/slurm.conf" "docker://ghcr.io/genome/genome_perl_environment:compute2-beta" /bin/bash -l
 sinfo
 ```
+
+## Or use a Module to avoid this issue
+
+Compute2 allows for modules to be loaded with `ml` as seen in several of the above examples.  If you need to launch jobs from within another job such as with a workflow engine, that engine could be used as a module to avoid needing to create a custom docker image.  RIS does provide some prebuilt modules for things like nextflow, but in situations where reproducibility is important, it may be better to create your own module that you control (or stick to using a docker container using the above method). 
