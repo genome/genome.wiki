@@ -6,7 +6,7 @@ RIS has a Confluence page for [using containers on Compute2](https://washu.atlas
 
 * For any of these options, if you need to use an image from a private registry (such as the one here on github), instructions for logging into registries on compute2 have been added to the [[Pulling ghcr.io docker images]] page.
 
-## A wrapper to emulate `bsub`
+## lsf2slurm wrapper module to emulate `bsub`
 
 If you want to pretend nothing has changed, there's a module RIS created that adds a `bsub` command to your path.  It's really a shell script that translates the command into the appropriate command for SLURM.
 
@@ -19,7 +19,7 @@ LSF_DOCKER_VOLUMES="/storage2/fs1/example/Active:/storage2/fs1/example/Active" b
 
 The new cluster affords some different features, so it's probably better to migrate to one of the below options in the long run.
 
-## The pyxis plugin to slurm
+## slurm with pyxis plugin
 
 SLURM on our cluster has a plugin, [pyxis](https://github.com/NVIDIA/pyxis), that allows jobs to be launched in containers.
 
@@ -34,7 +34,7 @@ srun --mem=2G -p general-cpu --container-image="ubuntu:latest" --container-mount
 * Set the `ENROOT_CACHE_PATH` environment variable to control where docker images are stored locally.  Failing to do this may fill your home directory quickly.
 
 
-## Apptainer
+## apptainer
 
 On compute2, you can also launch into a docker container without submitting a job. Similarly, you can submit a job first and then launch into a docker container after that job lands.
 
