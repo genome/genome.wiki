@@ -59,7 +59,7 @@ This is the "quick and dirty" option. If your docker container happens to have t
 ### Example
 
 ```bash
-apptainer exec --bind "/var/lib/sss/pipes,/etc/passwd,/cm,/run/munge" "docker://ubuntu:latest" /bin/bash
+apptainer exec --bind "/var/lib/sss/pipes,/etc/passwd,/cm,/run/munge,/lib64/libmunge.so.2" --env "PATH=$PATH,SLURM_CONF=$SLURM_CONF" "docker://ubuntu:latest" /bin/bash
 sinfo
 ```
 
