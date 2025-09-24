@@ -2,7 +2,7 @@
 
 To pull images from the `ghcr.io` registry, you'll need to have a github account that is a member of any Github Organization linked to the WUSTL enterprise.  You can check if you are authorized by trying to visit the [`genome_perl_environment` package page](https://github.com/orgs/genome/packages/container/package/genome_perl_environment).
 
-If that page works, move on to creating a Personal Access Token below.  If instead it shows an error, the first step will be to ask for an invitation to an organization in the enterprise.  These organizations typically represent individual groups, e.g. [WUSTL Oncology](https://github.com/wustl-oncology/) or [GTAC-MGI](https://github.com/gtac-mgi/) -- if your group doesn't have one, RIS can also help add an organization in the Enterprise for you.  See [the RIS Github Enterprise docs](https://docs.ris.wustl.edu/doc/research/ris-github-enterprise.html) for more info.
+If that page works, move on to creating a Personal Access Token below.  If instead it shows an error, the first step will be to ask for an invitation to an organization in the enterprise.  These organizations typically represent individual groups, e.g. [WUSTL Oncology](https://github.com/wustl-oncology/) or [GTAC-MGI](https://github.com/gtac-mgi/) -- if your group doesn't have one, RIS can also help add an organization in the Enterprise for you.  See [the RIS Github Enterprise docs](https://washu.atlassian.net/wiki/spaces/RUD/pages/1845002417/Github+Enterprise) for more info.
 
 # Create a Personal Access Token
 
@@ -19,7 +19,7 @@ To check that the token is set properly, visit the token page again and ensure t
 
 # Log into the registry on compute1
 
-On compute1, there is a [special process for logging in via LSF](https://docs.ris.wustl.edu/doc/compute/recipes/docker-on-compute.html#log-into-public-or-private-registry).  Be sure your home directory is mounted during this process.
+On compute1, there is a [special process for logging in via LSF](https://washu.atlassian.net/wiki/spaces/RUD/pages/1705115761/Docker+and+the+RIS+Compute1+Platform#1.-Log-Into-Public-or-Private-Registry).  Be sure your home directory is mounted during this process.
 
 The short version:
 
