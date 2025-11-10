@@ -39,7 +39,8 @@ On compute2 there are two ways to load a docker image.  The directions for loggi
 ## apptainer
 This command will log prompt for the token and save your credentials for future use.
 ```bash
-ml ris apptainer #in case you haven't loaded the module yet
+ml ris #in case you haven't loaded the modules yet
+ml apptainer #in case you haven't loaded the modules yet
 apptainer registry login --username=$USERNAME docker://ghcr.io
 ```
 ## slurm (using pyxis plugin)
