@@ -1,6 +1,9 @@
 # Official Documentation
 
-RIS has a Confluence page for [using containers on Compute2](https://washu.atlassian.net/wiki/spaces/RUD/pages/1737392293/Using+Containers+on+Compute2).  However as of this writing, that page contains no information yet.
+RIS has some Confluence pages for the ways of using containers on Compute2 listed on this page:
+* [lsf2slurm](https://washu.atlassian.net/wiki/spaces/RUD/pages/2068840533/LSF+to+Slurm+Translator)
+* [apptainer](https://washu.atlassian.net/wiki/spaces/RUD/pages/2276884485/C2+Apptainer)
+* [pyxis](https://washu.atlassian.net/wiki/spaces/RUD/pages/2341994642/C2+Pyxis+Enroot+Running+Docker+Images)
 
 # Options for launching a docker container in Compute2
 
