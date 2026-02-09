@@ -43,6 +43,8 @@ ml ris #in case you haven't loaded the modules yet
 ml apptainer #in case you haven't loaded the modules yet
 apptainer registry login --username=$USERNAME docker://ghcr.io
 ```
+Replace `$USERNAME` with your github username.
+
 ## slurm (using pyxis plugin)
 The plugin for slurm expects to find a credential file at `~/.config/enroot/.credentials`. Create it using your editor of choice with the following format:
 ```
