@@ -43,13 +43,13 @@ Note that on compute0, by default `/gsc/bin` may appear in your `PATH` before `/
 Add this to your `.bashrc`:
 
 ```bash
-export PATH=$PATH:/storage1/fs1/bga/Active/gmsroot/gc2560/core/env/v2/bin
+export PATH=$PATH:/storage3/fs1/bga/Active/gmsroot/gc2560/core/env/v2/bin
 if [[ -f /gscmnt/gc2560/core/env/v2/bashrc ]]; then
   source /gscmnt/gc2560/core/env/v2/bashrc
 fi
 ```
 
-Notice that the source uses an old-style `/gscmnt` path--this is how the volume is mounted inside the GMS image when run with `gsub`.  It won't be visible at the `/storage1` path (which also helps prevent running nested `gsub`s).
+Notice that the source uses an old-style `/gscmnt` path--this is how the volume is mounted inside the GMS image when run with `gsub`.  It won't be visible at the `/storage3` path (which also helps prevent running nested `gsub`s).
 
 **Note**: compute1 does not automatically mount your home directory, so this edit won't be seen inside the container unless you take steps to ensure it is available inside the image.  One approach is to add an additional line to your .bashrc:
 
@@ -62,7 +62,7 @@ export LSF_DOCKER_VOLUMES="$HOME:$HOME $LSF_DOCKER_VOLUMES"
 Add this to your `.bashrc`:
 
 ```bash
-export PATH=$PATH:/storage1/fs1/bga/Active/gmsroot/gc2560/core/env/compute2/bin
+export PATH=$PATH:/storage3/fs1/bga/Active/gmsroot/gc2560/core/env/compute2/bin
 if [[ -f /gscmnt/gc2560/core/env/compute2/bashrc ]]; then
   source /gscmnt/gc2560/core/env/compute2/bashrc
 fi
