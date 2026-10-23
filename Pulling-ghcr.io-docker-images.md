@@ -48,7 +48,7 @@ Replace `$USERNAME` with your github username.
 ## slurm (using pyxis plugin)
 The plugin for slurm expects to find a credential file at `~/.config/enroot/.credentials`. Create it using your editor of choice with the following format:
 ```
-machine ghcr.io <username> password <token>
+machine ghcr.io login <username> password <token>
 ```
 Replace `<username>` with your github username and `<token>` with the token.
 Note that this file is plaintext, so ensure the file permissions are set appropriately:
