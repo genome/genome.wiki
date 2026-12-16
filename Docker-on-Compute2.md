@@ -84,16 +84,16 @@ RUN apt-get update \
 
 RUN mkdir /opt/slurm \
     && cd /opt/slurm \
-    && wget https://download.schedmd.com/slurm/slurm-23.02.5.tar.bz2 \
+    && wget https://download.schedmd.com/slurm/slurm-25.05.5.tar.bz2 \
     && tar -xaf slurm*tar.bz2 \
     && cd slurm*/ \
-    ### manual install for older versions
-    && ./configure \
-    && make install \
-#    ### only available starting in slurm-23.11 -- can switch to this once RIS uses a newer version
-#    && yes | mk-build-deps -i debian/control \
-#    && debuild -b -uc -us \
-#    && apt-get install -y /opt/slurm/slurm-smd_*.deb /opt/slurm/slurm-smd-client_*.deb \
+#    ### manual install for older versions
+#    && ./configure \
+#    && make install \
+    ### only available starting in slurm-23.11
+    && yes | mk-build-deps -i debian/control \
+    && debuild -b -uc -us \
+    && apt-get install -y /opt/slurm/slurm-smd_*.deb /opt/slurm/slurm-smd-client_*.deb /opt/slurm/slurm-smd-dev_*.deb \
     && cd / \
     && rm -rf /opt/slurm
 
